@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video compartido</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        #contenedor-falso {
+            position: relative;
+            cursor: pointer;
+            max-width: 90%;
+            max-height: 90%;
+            user-select: none;
+        }
+        #miniatura {
+            width: 100%;
+            max-width: 720px;
+            display: block;
+            border-radius: 8px;
+        }
+        #boton-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 75px;
+            height: 75px;
+            background-color: rgba(0, 0, 0, 0.75);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        #contenedor-falso:hover #boton-play {
+            background-color: #ff0000;
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+        #triangulo {
+            width: 0;
+            height: 0;
+            border-top: 16px solid transparent;
+            border-bottom: 16px solid transparent;
+            border-left: 28px solid white;
+            margin-left: 6px;
+        }
+        /* Barra inferior falsa */
+        #barra-controles {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            padding: 20px 15px 10px 15px;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        #linea-progreso {
+            width: 100%;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.3);
+            position: relative;
+            border-radius: 2px;
+        }
+        #progreso-rojo {
+            width: 15%;
+            height: 100%;
+            background-color: #ff0000;
+            border-radius: 2px;
+            position: relative;
+        }
+        #punto-rojo {
+            width: 12px;
+            height: 12px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            position: absolute;
+            right: -6px;
+            top: -4px;
+        }
+        #iconos-inferiores {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-size: 13px;
+        }
+        .grupo-izquierdo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        #video-susto {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Reproductor falso -->
+    <div id="contenedor-falso" onclick="activarSusto()">
+        <img id="miniatura" src="portada.jpeg" alt="Vista previa">
+        
+        <!-- Botón central -->
+        <div id="boton-play">
+            <div id="triangulo"></div>
+        </div>
+
+        <!-- Barra de tiempo y controles falsos -->
+        <div id="barra-controles">
+            <div id="linea-progreso">
+                <div id="progreso-rojo">
+                    <div id="punto-rojo"></div>
+                </div>
+            </div>
+            <div id="iconos-inferiores">
+                <div class="grupo-izquierdo">
+                    <span>▶</span>
+                    <span>🔊</span>
+                    <span>0:02 / 0:18</span>
+                </div>
+                <div>
+                    <span>⛶</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video oculto que salta al hacer clic -->
+    <video id="video-susto" src="susto.mp4" playsinline></video>
+
+    <script>
+        function activarSusto() {
+            const pantallaFalsa = document.getElementById('contenedor-falso');
+            const video = document.getElementById('video-susto');
+
+            pantallaFalsa.style.display = 'none';
+            video.style.display = 'block';
+
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+
+            video.volume = 1.0;
+            video.play();
+        }
+    </script>
+
+</body>
+</html>
